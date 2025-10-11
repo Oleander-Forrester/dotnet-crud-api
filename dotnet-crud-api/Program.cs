@@ -1,6 +1,10 @@
+using Microsoft.EntityFrameworkCore;
+using dotnet_crud_api.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+// Tambahkan layanan DbContext menggunakan SQL Server
+builder.Services.AddDbContext<AplikasiDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")) );
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -25,3 +29,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
