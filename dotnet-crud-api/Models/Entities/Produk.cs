@@ -8,8 +8,12 @@ namespace dotnet_crud_api.Models.Entities
         [Required] public string Nama { get; set; }
 
         public decimal Harga { get; set; }
+        
+        public int Stock { get; set; } 
+        
+        public ICollection<TransactionItem> TransactionItem { get; set; }
 
-    // Foreign Key
+        // Foreign Key
         public int KategoriId { get; set; }
         public Kategori Kategori { get; set; }
         public DateTime TanggalDibuat { get; set; }

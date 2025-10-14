@@ -11,6 +11,9 @@ namespace dotnet_crud_api.Data
 
         public DbSet<Produk> Produk { get; set; }
         public DbSet<Kategori> Kategori { get; set; }
+        
+        public DbSet<Transaction> Transactions { get; set; }
+        public DbSet<TransactionItem> TransactionItem { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

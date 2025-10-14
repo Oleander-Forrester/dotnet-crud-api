@@ -22,6 +22,62 @@ namespace dotnet_crud_api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Transaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<DateTime>("TransactionDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Transactions", (string)null);
+                });
+
+            modelBuilder.Entity("TransactionItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SubTotal")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<int>("TransactionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("TransactionId");
+
+                    b.ToTable("TransactionItem", (string)null);
+                });
+
             modelBuilder.Entity("dotnet_crud_api.Models.Entities.Kategori", b =>
                 {
                     b.Property<int>("Id")
@@ -36,7 +92,7 @@ namespace dotnet_crud_api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Kategori");
+                    b.ToTable("Kategori", (string)null);
 
                     b.HasData(
                         new
@@ -76,7 +132,26 @@ namespace dotnet_crud_api.Migrations
 
                     b.HasIndex("KategoriId");
 
-                    b.ToTable("Produk");
+                    b.ToTable("Produk", (string)null);
+                });
+
+            modelBuilder.Entity("TransactionItem", b =>
+                {
+                    b.HasOne("dotnet_crud_api.Models.Entities.Produk", "Product")
+                        .WithMany("TransactionItem")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Transaction", "Transaction")
+                        .WithMany("Items")
+                        .HasForeignKey("TransactionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Transaction");
                 });
 
             modelBuilder.Entity("dotnet_crud_api.Models.Entities.Produk", b =>
@@ -90,9 +165,19 @@ namespace dotnet_crud_api.Migrations
                     b.Navigation("Kategori");
                 });
 
+            modelBuilder.Entity("Transaction", b =>
+                {
+                    b.Navigation("Items");
+                });
+
             modelBuilder.Entity("dotnet_crud_api.Models.Entities.Kategori", b =>
                 {
                     b.Navigation("Produk");
+                });
+
+            modelBuilder.Entity("dotnet_crud_api.Models.Entities.Produk", b =>
+                {
+                    b.Navigation("TransactionItem");
                 });
 #pragma warning restore 612, 618
         }
