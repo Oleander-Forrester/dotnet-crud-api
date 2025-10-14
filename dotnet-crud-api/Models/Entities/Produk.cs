@@ -7,8 +7,10 @@ namespace dotnet_crud_api.Models.Entities
         public int Id { get; set; }
         [Required] public string Nama { get; set; }
 
+        [Required]
         public decimal Harga { get; set; }
         
+        [Required]
         public int Stock { get; set; } 
         
         public ICollection<TransactionItem> TransactionItem { get; set; }

@@ -53,7 +53,7 @@ public class ProdukController : ControllerBase
             .Include(p => p.Kategori)
             .Select(p => new ProdukReadDto
             {
-                Id = p.Id, Nama = p.Nama, Harga = p.Harga, KategoriNama = p.Kategori.Nama
+                Id = p.Id, Nama = p.Nama, Harga = p.Harga, Stock = p.Stock, KategoriNama = p.Kategori.Nama
             })
             .ToListAsync();
         return Ok(produkList);

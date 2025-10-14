@@ -22,62 +22,6 @@ namespace dotnet_crud_api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Transaction", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("CustomerName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<decimal>("TotalAmount")
-                        .HasColumnType("decimal(18, 2)");
-
-                    b.Property<DateTime>("TransactionDate")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Transactions", (string)null);
-                });
-
-            modelBuilder.Entity("TransactionItem", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("ProductId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("SubTotal")
-                        .HasColumnType("decimal(18, 2)");
-
-                    b.Property<int>("TransactionId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ProductId");
-
-                    b.HasIndex("TransactionId");
-
-                    b.ToTable("TransactionItem", (string)null);
-                });
-
             modelBuilder.Entity("dotnet_crud_api.Models.Entities.Kategori", b =>
                 {
                     b.Property<int>("Id")
@@ -92,7 +36,7 @@ namespace dotnet_crud_api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Kategori", (string)null);
+                    b.ToTable("Kategori");
 
                     b.HasData(
                         new
@@ -125,6 +69,9 @@ namespace dotnet_crud_api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Stock")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("TanggalDibuat")
                         .HasColumnType("datetime2");
 
@@ -132,26 +79,63 @@ namespace dotnet_crud_api.Migrations
 
                     b.HasIndex("KategoriId");
 
-                    b.ToTable("Produk", (string)null);
+                    b.ToTable("Produk");
                 });
 
-            modelBuilder.Entity("TransactionItem", b =>
+            modelBuilder.Entity("dotnet_crud_api.Models.Entities.Transaction", b =>
                 {
-                    b.HasOne("dotnet_crud_api.Models.Entities.Produk", "Product")
-                        .WithMany("TransactionItem")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
 
-                    b.HasOne("Transaction", "Transaction")
-                        .WithMany("Items")
-                        .HasForeignKey("TransactionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Navigation("Product");
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Navigation("Transaction");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<DateTime>("TransactionDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Transactions");
+                });
+
+            modelBuilder.Entity("dotnet_crud_api.Models.Entities.TransactionItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SubTotal")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<int>("TransactionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("TransactionId");
+
+                    b.ToTable("TransactionItem");
                 });
 
             modelBuilder.Entity("dotnet_crud_api.Models.Entities.Produk", b =>
@@ -165,9 +149,23 @@ namespace dotnet_crud_api.Migrations
                     b.Navigation("Kategori");
                 });
 
-            modelBuilder.Entity("Transaction", b =>
+            modelBuilder.Entity("dotnet_crud_api.Models.Entities.TransactionItem", b =>
                 {
-                    b.Navigation("Items");
+                    b.HasOne("dotnet_crud_api.Models.Entities.Produk", "Product")
+                        .WithMany("TransactionItem")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("dotnet_crud_api.Models.Entities.Transaction", "Transaction")
+                        .WithMany("Items")
+                        .HasForeignKey("TransactionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Transaction");
                 });
 
             modelBuilder.Entity("dotnet_crud_api.Models.Entities.Kategori", b =>
@@ -178,6 +176,11 @@ namespace dotnet_crud_api.Migrations
             modelBuilder.Entity("dotnet_crud_api.Models.Entities.Produk", b =>
                 {
                     b.Navigation("TransactionItem");
+                });
+
+            modelBuilder.Entity("dotnet_crud_api.Models.Entities.Transaction", b =>
+                {
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }
